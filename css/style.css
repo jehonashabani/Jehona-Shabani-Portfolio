@@ -1,0 +1,656 @@
+/* ==========================================================================
+   Bas
+   ========================================================================== */
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  overflow-x: clip;                 /* inget sidledsscroll när slidern går ut till kanten */
+  background-color: var(--color-background);
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  font-weight: 400;
+  line-height: var(--line-height-body);
+}
+
+/* Innehållet följer designens 1440 px och centreras på större skärmar */
+.site-header,
+.page,
+.site-footer {
+  width: 100%;
+  max-width: var(--grid-max-width);
+  margin-inline: auto;
+}
+
+/* ==========================================================================
+   Gridsystem – 6 kolumner (mobil) / 12 kolumner (desktop)
+   ========================================================================== */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+  column-gap: var(--grid-gap);
+  row-gap: var(--grid-gap);
+  padding-inline: var(--grid-margin);
+}
+
+/* ==========================================================================
+   Hjälpklasser
+   ========================================================================== */
+
+/* Visa bara på mobil respektive desktop (texter som skiljer sig i Figma) */
+@media (min-width: 768px) {
+  .only-mobile {
+    display: none !important;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .only-desktop {
+    display: none !important;
+  }
+}
+
+/* Dold visuellt men läsbar för skärmläsare */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Tydlig fokusmarkering för tangentbordsanvändare */
+:focus-visible {
+  outline: 2px solid var(--color-text-primary);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   Navigation
+   Figma: desktop 1440 × 52 (padding 16, text 20 px, länk-gap 10 px)
+          mobil    375 × 32 (padding 8,  text 16 px, "Meny")
+   ========================================================================== */
+.site-header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--grid-margin);
+  font-size: var(--text-link-sm);
+  line-height: 1;                 /* Link S: line-height 1 */
+}
+
+.site-header a {
+  text-decoration: none;
+}
+
+/* Hover enligt Figma (Link, State=Hover): grå text med mjuk skugga, ingen understrykning */
+.site-header a,
+.site-nav__toggle {
+  transition: color 0.2s ease, text-shadow 0.2s ease;
+}
+
+.site-header a:hover,
+.site-nav__toggle:hover {
+  color: var(--color-text-secondary);
+  text-shadow: var(--shadow-link-hover);
+}
+
+.site-header__name {
+  white-space: nowrap;
+}
+
+.site-nav__toggle {
+  line-height: 1;
+  font-size: var(--text-link-sm);
+  white-space: nowrap;
+}
+
+/*
+  Mobil: "Meny" öppnar en meny som skjuter ner sidan (Figma: Navigation, Open=True)
+  – knappen byter text till "Stäng"
+  – länkarna i Inter 40 px, 64 px under headern och 8 px mellan varandra
+*/
+.site-header {
+  flex-wrap: wrap;
+}
+
+.site-nav {
+  display: contents;                /* knapp och lista blir egna delar av headern */
+}
+
+.site-nav__links {
+  display: none;
+  flex: 1 0 100%;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--grid-gap);
+  margin-top: 64px;
+  font-size: var(--text-link-lg);
+}
+
+.site-nav__links.is-open {
+  display: flex;
+}
+
+/* Desktop: länkarna visas alltid på rad, 10 px mellanrum */
+@media (min-width: 768px) {
+  .site-header {
+    flex-wrap: nowrap;
+  }
+
+  .site-nav {
+    display: block;
+  }
+
+  .site-nav__links {
+    display: flex;
+    flex: none;
+    flex-direction: row;
+    gap: 10px;
+    margin-top: 0;
+    font-size: var(--text-link-sm);
+  }
+
+  .site-header a {
+    white-space: nowrap;
+  }
+}
+
+/* ==========================================================================
+   Hero (Figma: "Hero förslag – Desktop/Mobile (ECHO)")
+   Mobil (375):  prick, rubrik 40 px, porträtt (kol 1–4) + vertikalt E·C·H·O (kol 5–6),
+                 infotabell under
+   Desktop (1440): intro i kol 1–6 (prick, rubrik 64 px, infotabell från kol 4),
+                 E·C·H·O i kol 7–8, porträtt i kol 9–12, höjd 860 px
+   ========================================================================== */
+
+/* Bruten vit bakgrund som går ut i hela fönstrets bredd, även över 1440 px */
+.site-header,
+.hero {
+  background-color: var(--color-hero-bg);
+  box-shadow: 0 0 0 100vmax var(--color-hero-bg);
+  clip-path: inset(0 -100vmax);
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+  column-gap: var(--grid-gap);
+  row-gap: 16px;
+  padding: 16px var(--grid-margin) var(--grid-margin);
+}
+
+/* Mobil: introns delar blir egna rader i rutnätet */
+.hero__intro {
+  display: contents;
+}
+
+/* Djupt vinröd prick som symboliserar inspelning */
+.hero__dot {
+  grid-column: 1 / -1;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-color: var(--color-record);
+}
+
+.hero__title {
+  grid-column: 1 / -1;
+  font-family: var(--font-heading);
+  font-size: var(--text-heading);
+  font-weight: 400;
+  line-height: normal;
+}
+
+/* --- Porträtt med bildtext --- */
+.hero__media {
+  position: relative;
+  grid-row: 3;
+  grid-column: 1 / span 4;
+  margin: 0;
+  aspect-ratio: 236.67 / 380;
+  overflow: hidden;
+  background-color: #2a2a2a;
+}
+
+.hero__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero__caption {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 16px 8px 8px;
+  background-color: var(--color-caption-bg);
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.hero__caption-dot {
+  width: 4px;
+  height: 4px;
+  margin-bottom: 10px;
+  border-radius: 50%;
+  background-color: currentColor;
+}
+
+/* --- Vertikalt E · C · H · O ---
+   Skrivs i vertikal skriftriktning: bokstäverna roteras 90° medurs och
+   flexboxen fördelar dem över hela höjden med prickar emellan. */
+.hero__echo {
+  --echo-size: 26.667vw;            /* 100 px vid 375 px */
+  --echo-dot: 6px;
+
+  grid-row: 3;
+  grid-column: 5 / span 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  writing-mode: vertical-rl;
+  font-family: var(--font-heading);
+  font-size: var(--echo-size);
+  line-height: 0.9;
+  user-select: none;
+}
+
+.hero__echo i {
+  flex: none;
+  width: var(--echo-dot);
+  height: var(--echo-dot);
+  border-radius: 50%;
+  background-color: currentColor;
+}
+
+/* --- Infotabell --- */
+.hero__info {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  font-size: 13px;
+  line-height: 1.2;
+}
+
+.hero__info-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.hero__info-row {
+  display: grid;
+  /* etiketten är två kolumner + ett mellanrum bred, som i Figma */
+  grid-template-columns: calc((100vw - 56px) / 3 + 16px) 1fr;
+}
+
+.hero__info dt {
+  font-weight: 500;
+}
+
+.hero__info dd {
+  margin: 0;
+}
+
+/* --- Desktop --- */
+@media (min-width: 768px) {
+  .hero {
+    grid-template-rows: clamp(560px, 57.5vw, 828px);  /* 860 px hög inkl. marginal vid 1440 px */
+    row-gap: var(--grid-gap);
+    padding: var(--grid-margin);
+  }
+
+  .hero__intro {
+    grid-column: 1 / span 6;
+    grid-row: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .hero__dot {
+    width: 28px;
+    height: 28px;
+  }
+
+  .hero__title {
+    font-size: var(--text-h2);
+  }
+
+  /* Infotabellen börjar i kolumn 4 */
+  .hero__info {
+    margin-left: calc(50% + var(--grid-gap) / 2);
+    gap: 24px;
+    font-size: 14px;
+  }
+
+  .hero__info-row {
+    grid-template-columns: 110px 1fr;
+  }
+
+  .hero__echo {
+    --echo-size: min(220px, 15.278vw);
+    --echo-dot: 10px;
+    grid-column: 7 / span 2;
+    grid-row: 1;
+  }
+
+  .hero__media {
+    grid-column: 9 / span 4;
+    grid-row: 1;
+    aspect-ratio: auto;
+    height: 100%;
+  }
+
+  .hero__caption {
+    left: 12px;
+    bottom: 12px;
+    padding: 10px 40px 10px 12px;
+    font-size: 11px;
+  }
+
+  .hero__caption-dot {
+    width: 5px;
+    height: 5px;
+    margin-bottom: 18px;
+  }
+}
+
+/* Surfplatta/liten laptop: infotabellen får hela introns bredd */
+@media (min-width: 768px) and (max-width: 1199.98px) {
+  .hero__info {
+    margin-left: 0;
+  }
+
+  .hero__info-row {
+    grid-template-columns: 90px 1fr;
+  }
+}
+
+/* ==========================================================================
+   About me
+   Mobil:   rubrik (Do Hyeon 64) ovanför brödtext (16 px), full bredd
+   Desktop: rubrik i kol 1–4, brödtext (20 px) i kol 7–12
+   ========================================================================== */
+.about {
+  padding-bottom: var(--grid-margin);
+}
+
+.about__title {
+  grid-column: 1 / -1;
+  font-family: var(--font-heading);
+  font-size: var(--text-h2);
+  font-weight: 400;
+  line-height: normal;
+}
+
+.about__text {
+  grid-column: 1 / -1;
+  font-size: var(--text-body);
+}
+
+@media (min-width: 768px) {
+  .about {
+    /* Figma: 16 px gap från echo-grafiken + 16 px inre marginal, samma nedtill */
+    padding-top: calc(var(--grid-gap) + var(--grid-margin));
+    padding-bottom: calc(var(--grid-gap) + var(--grid-margin));
+  }
+
+  .about__title {
+    grid-column: 1 / span 4;
+  }
+
+  .about__text {
+    grid-column: 7 / span 6;
+    grid-row: 1;
+  }
+}
+
+/* ==========================================================================
+   Slider
+   Mobil:   bildhöjd 351 px, ingen pil, svep/scrolla
+   Desktop: bildhöjd 781 px (vid 1440), pilar i Do Hyeon 64 px under bilderna
+   Bilderna går ut till högerkanten av skärmen, som i Figma.
+   ========================================================================== */
+.slider {
+  --slider-height: 351px;
+  padding-block: var(--grid-margin);
+}
+
+.slider__track {
+  position: relative;                /* så att bildernas position räknas från spåret */
+  display: flex;
+  gap: var(--slider-gap);
+  height: var(--slider-height);
+  padding-inline: var(--grid-margin);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--grid-margin);
+  scroll-behavior: smooth;
+  scrollbar-width: none;             /* ingen synlig scrollbar, som i designen */
+}
+
+.slider__track::-webkit-scrollbar {
+  display: none;
+}
+
+.slider__track:focus-visible {
+  outline-offset: -2px;
+}
+
+.slider__item {
+  flex: none;
+  height: 100%;
+  scroll-snap-align: start;
+}
+
+/* Bildformat från Figma */
+.slider__item--portrait {
+  aspect-ratio: 2731 / 4096;
+}
+
+.slider__item--wide {
+  aspect-ratio: 723.6 / 781;
+}
+
+.slider__item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slider__track {
+    scroll-behavior: auto;
+  }
+}
+
+@media (min-width: 768px) {
+  .slider {
+    /* 781 px vid 1440 px bredd, skalar ner på mindre skärmar */
+    --slider-height: min(781px, 54.236vw);
+  }
+
+  .slider__controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    height: 218px;                   /* Figma: kontrollraden är 218 px hög */
+    margin-top: var(--grid-gap);
+    padding-inline: var(--grid-margin);
+  }
+
+  .slider__arrow {
+    font-family: var(--font-heading);
+    font-size: var(--text-arrow);
+    line-height: normal;
+    color: var(--color-text-primary);
+    transition: color 0.2s ease;
+  }
+
+  .slider__arrow:disabled {
+    color: var(--color-text-tertiary);
+    cursor: default;
+  }
+}
+
+/* Bredare än 1440 px: innehållet centreras, men slidern går fortfarande ut till högerkanten */
+@media (min-width: 1440px) {
+  .slider__track {
+    margin-right: calc((var(--grid-max-width) - 100vw) / 2);
+  }
+}
+
+/* ==========================================================================
+   Kompetenser (Things I know)
+   Mobil:   rubrik över hela bredden, grupperna i två kolumner (kol 1–3 / 4–6)
+   Desktop: rubrik i kol 1–4, grupperna i kol 5–8 och 9–12, två rader
+   Gruppnamn 32 px, 32 px ner till listan
+   ========================================================================== */
+.skills {
+  padding-bottom: var(--grid-margin);
+}
+
+.skills__title {
+  grid-column: 1 / -1;
+  font-family: var(--font-heading);
+  font-size: var(--text-h2);
+  font-weight: 400;
+  line-height: normal;
+}
+
+.skill {
+  display: flex;
+  flex-direction: column;
+  gap: var(--stack-gap);
+}
+
+.skill__name {
+  font-size: var(--text-subheading);
+  font-weight: 400;
+  line-height: var(--line-height-subheading);
+}
+
+.skill__list {
+  font-size: var(--text-body);
+}
+
+/* Mobil: jämna radbrytningar i Projects, som i Figma */
+.skill--projects .skill__list {
+  text-wrap: balance;
+}
+
+.skill--tools,
+.skill--education {
+  grid-column: 1 / span 3;
+}
+
+.skill--projects,
+.skill--hobbies {
+  grid-column: 4 / span 3;
+}
+
+@media (min-width: 768px) {
+  .skills {
+    padding-block: var(--grid-margin);
+  }
+
+  .skills__title {
+    grid-column: 1 / span 4;
+    grid-row: 1;
+  }
+
+  .skill--projects .skill__list {
+    text-wrap: wrap;
+  }
+
+  .skill--tools     { grid-column: 5 / span 4; grid-row: 1; }
+  .skill--projects  { grid-column: 9 / span 4; grid-row: 1; }
+  .skill--education { grid-column: 5 / span 4; grid-row: 2; }
+  .skill--hobbies   { grid-column: 9 / span 4; grid-row: 2; }
+}
+
+/* ==========================================================================
+   Footer / Socials
+   Mobil:   "Socials" över hela bredden, Instagram och Linkedin i två kolumner
+   Desktop: tre lika breda kolumner (linjerar med kol 1, 5 och 9)
+   "Socials" i Do Hyeon 64 px, Instagram/Linkedin 32 px, 32 px ner till länken
+   ========================================================================== */
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--grid-gap);
+  padding: 0 var(--grid-margin) var(--grid-margin);
+}
+
+.site-footer__title {
+  flex: 1 0 100%;
+  font-family: var(--font-heading);   /* Do Hyeon 64 px, som övriga sektionsrubriker */
+  font-size: var(--text-h2);
+  font-weight: 400;
+  line-height: normal;
+}
+
+.social__name {
+  font-size: var(--text-subheading);
+  font-weight: 400;
+  line-height: var(--line-height-subheading);
+}
+
+.social {
+  display: flex;
+  flex-direction: column;
+  gap: var(--stack-gap);
+  flex: 1 0 0;
+  min-width: 0;
+}
+
+.social__link {
+  font-size: var(--text-body);
+  text-decoration: underline;
+  text-underline-position: from-font;
+  overflow-wrap: anywhere;
+}
+
+/* Instagram ser ut som vanlig text i designen, men är klickbar */
+.social__link--plain {
+  text-decoration: none;
+}
+
+.social__link--plain:hover {
+  text-decoration: underline;
+}
+
+@media (min-width: 768px) {
+  .site-footer {
+    flex-wrap: nowrap;
+    padding: var(--grid-margin);
+  }
+
+  .site-footer__title {
+    flex: 1 0 0;
+    min-width: 0;
+  }
+}

@@ -1,0 +1,60 @@
+/*
+  Design-tokens från Figma (Min-Portfolio_jeh)
+  Mobile first: grundvärden = mobil-frame (375 px).
+  Desktop-värden (1440 px) tas in från 768 px.
+*/
+:root {
+  /* Färger */
+  --color-text-primary: #000000;
+  --color-text-secondary: #484848;   /* text/secondary – hover på länkar */
+  --color-text-tertiary: #989898;
+  --shadow-link-hover: 0 3px 8px rgba(0, 0, 0, 0.25);   /* skugga på menyknappar vid hover */
+  --color-background: #ffffff;
+  --color-hero-bg: #f3f2ef;       /* bruten vit bakom navigation och hero */
+  --color-record: #8b1e2e;        /* vinröd "inspelningsprick" */
+  --color-caption-bg: #ffffff;
+
+  /* Typsnitt */
+  --font-heading: "Do Hyeon", sans-serif;
+  --font-body: "Inter", sans-serif;
+  /* Radhöjder: Figma avrundar Inters "normal" (1,21 × storleken) till hela pixlar */
+  --line-height-body: 19px;        /* 16 px text */
+  --line-height-subheading: 1.21875;  /* = 39 px vid 32 px text, skalar med storleken */
+
+  /* Textstorlekar – mobil */
+  --text-heading: 40px;     /* Heading/2 */
+  --text-h2: 64px;          /* H2 (Do Hyeon), samma på mobil och desktop */
+  --text-subheading: min(32px, 8.533vw);  /* Subheading – krymper under 375 px så att orden inte bryts */
+  --text-body: 16px;        /* Body */
+  --text-link-sm: 16px;     /* Link S */
+  --text-link-lg: 40px;     /* Link L (öppen mobilmeny) */
+  --text-arrow: 64px;       /* Slider-pilar */
+
+  /* Grid – mobil */
+  --grid-columns: 6;
+  --grid-margin: 8px;
+  --grid-gap: 8px;
+  --grid-max-width: 1440px;
+
+  /* Övrigt */
+  --radius: 16px;
+  --stack-gap: 32px;        /* avstånd rubrik → lista i kompetens-blocken */
+  --slider-gap: 12px;
+}
+
+@media (min-width: 768px) {
+  :root {
+    /* Textstorlekar – desktop. Rubriken skalas flytande upp till 128 px vid 1440 px. */
+    --text-heading: clamp(64px, 8.889vw, 128px);
+    --text-h2: clamp(48px, 5vw, 64px);  /* H2 – 64 px från 1280 px, ner till 48 px på surfplatta */
+    --text-subheading: 32px;
+    --text-body: 20px;
+    --text-link-sm: 20px;
+    --line-height-body: 24px;      /* 20 px text */
+
+    /* Grid – desktop */
+    --grid-columns: 12;
+    --grid-margin: 16px;
+    --grid-gap: 16px;
+  }
+}

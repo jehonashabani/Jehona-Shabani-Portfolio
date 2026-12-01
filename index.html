@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jehona Shabani – Digital Designer &amp; Photographer</title>
+  <meta name="description" content="Portfolio of Jehona Shabani, Digital Designer and Photographer based in Gothenburg.">
+
+  <!-- Typsnitt: Do Hyeon (rubriker) och Inter (övrig text) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Inter:wght@400;500;700&display=swap">
+
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header class="site-header" id="top">
+    <a class="site-header__name" href="#top">Jehona Shabani</a>
+
+    <nav class="site-nav" aria-label="Main">
+      <!-- Visas bara på mobil: öppnar/stänger länklistan -->
+      <button class="site-nav__toggle only-mobile" type="button"
+              aria-expanded="false" aria-controls="site-nav-links">Meny</button>
+
+      <ul class="site-nav__links" id="site-nav-links">
+        <li><a href="#case">Case</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="page">
+
+    <!-- Hero -->
+    <section class="hero" aria-label="Introduction">
+      <div class="hero__intro">
+        <span class="hero__dot" aria-hidden="true"></span>
+
+        <h1 class="hero__title">Digital Designer &amp; Photographer</h1>
+
+        <dl class="hero__info">
+          <div class="hero__info-group">
+            <div class="hero__info-row"><dt>Role</dt><dd>Digital Designer</dd></div>
+            <div class="hero__info-row"><dt>Based in</dt><dd>Gothenburg, Sweden</dd></div>
+            <div class="hero__info-row"><dt>Focus</dt><dd>Photography &amp; Digital Design</dd></div>
+          </div>
+          <div class="hero__info-group">
+            <div class="hero__info-row"><dt>Year</dt><dd>2026</dd></div>
+          </div>
+        </dl>
+      </div>
+
+      <!-- Vertikalt E · C · H · O (dekorativt) -->
+      <div class="hero__echo" aria-hidden="true">
+        <span>E</span><i></i><span>C</span><i></i><span>H</span><i></i><span>O</span>
+      </div>
+
+      <figure class="hero__media">
+        <img src="images/portrait-tall.webp" width="917" height="1656"
+             alt="Black and white portrait of Jehona Shabani">
+        <figcaption class="hero__caption">
+          <span class="hero__caption-dot" aria-hidden="true"></span>
+          <span>Portfolio 2026</span>
+          <span>Digital design &amp; photography</span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- About me -->
+    <section class="about grid" id="about" aria-labelledby="about-title">
+      <h2 class="about__title" id="about-title">About me</h2>
+      <p class="about__text">I'm a Digital Designer student with a background in IT, communication, and creative production. With a passion for photography and visual storytelling, I enjoy exploring the intersection of design, technology, and creativity. Through my studies and professional experience, I've developed a versatile skill set spanning digital design, content creation, and visual communication. I'm driven by curiosity, inspired by new perspectives, and motivated to create meaningful visual experiences.</p>
+    </section>
+
+    <!-- Slider (Case) -->
+    <section class="slider" id="case" aria-label="Selected photographs">
+      <ul class="slider__track" tabindex="0">
+        <li class="slider__item slider__item--portrait">
+          <img src="images/slide-1.webp" width="781" height="1171" loading="lazy"
+               alt="Black and white photo of a boy sitting on a stone wall by the sea">
+        </li>
+        <li class="slider__item slider__item--portrait">
+          <img src="images/slide-2.webp" width="781" height="1171" loading="lazy"
+               alt="Coastal town with mountains, a small boat and orange buoys in turquoise water">
+        </li>
+        <li class="slider__item slider__item--wide">
+          <img src="images/slide-3.webp" width="724" height="1171" loading="lazy"
+               alt="Red beach umbrellas against a blue sky and the sea">
+        </li>
+        <li class="slider__item slider__item--portrait">
+          <img src="images/slide-4.webp" width="781" height="1171" loading="lazy"
+               alt="Rocky beach with sunbathers under a deep blue sky">
+        </li>
+      </ul>
+
+      <!-- Pilar (bara desktop) -->
+      <div class="slider__controls only-desktop">
+        <button class="slider__arrow slider__arrow--prev" type="button" aria-label="Previous image">&larr;</button>
+        <button class="slider__arrow slider__arrow--next" type="button" aria-label="Next image">&rarr;</button>
+      </div>
+    </section>
+
+    <!-- Kompetenser -->
+    <section class="skills grid" id="skills" aria-labelledby="skills-title">
+      <h2 class="skills__title" id="skills-title">Things I know</h2>
+
+      <div class="skill skill--tools">
+        <h3 class="skill__name">Tools</h3>
+        <ul class="skill__list">
+          <li>Figma</li>
+          <li>Adobe</li>
+          <li>AI Platforms</li>
+        </ul>
+      </div>
+
+      <div class="skill skill--projects">
+        <h3 class="skill__name">Projects</h3>
+        <ul class="skill__list">
+          <li>Göteborgstad</li>
+          <li>Visual Arena<span class="only-desktop">, Immersive Experience</span></li>
+          <li>Collaboration with Web Designers &amp; Graphics Designers</li>
+        </ul>
+      </div>
+
+      <div class="skill skill--education">
+        <h3 class="skill__name">Education</h3>
+        <ul class="skill__list">
+          <li>Digital Designer &amp; Production</li>
+          <li>Digital Designer @Yrgo</li>
+        </ul>
+      </div>
+
+      <div class="skill skill--hobbies">
+        <h3 class="skill__name">Hobbies</h3>
+        <ul class="skill__list">
+          <li>Photography</li>
+          <li>Digital Design</li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer / Socials -->
+  <footer class="site-footer" id="contact">
+    <h2 class="site-footer__title">Socials</h2>
+
+    <div class="social">
+      <h3 class="social__name">Instagram</h3>
+      <a class="social__link social__link--plain" href="https://www.instagram.com/jehonashabani/"
+         target="_blank" rel="noopener">@jehonashabani</a>
+    </div>
+
+    <div class="social">
+      <h3 class="social__name">Linkedin</h3>
+      <a class="social__link" href="https://www.linkedin.com/in/jehona-shabani/"
+         target="_blank" rel="noopener">Jehona Shabani</a>
+    </div>
+  </footer>
+
+  <script src="js/menu.js" defer></script>
+  <script src="js/slider.js" defer></script>
+</body>
+</html>
